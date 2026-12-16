@@ -1,9 +1,9 @@
 ---
 layout: page
 title: Nemi Tool - Facebook Ads Management Platform
-description: Backend Developer
+description: Backend Developer · Techcombank outsourced project · 03/2025 – 03/2026
 img: assets/img/12.jpg
-importance: 1
+importance: 2
 category: work
 related_publications: true
 ---
