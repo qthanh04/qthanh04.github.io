@@ -2,7 +2,11 @@
 layout: page
 title: End-to-End Encrypted Chat System
 description: Personal security project · 03/2024 – 04/2024
-img: assets/img/9.jpg
+img: assets/img/projects/chat-1.svg
+gallery:
+  - assets/img/projects/chat-1.svg
+  - assets/img/projects/chat-2.svg
+tags: [Python, Flask-SocketIO, RSA-2048, AES-256, WebSocket]
 importance: 4
 category: personal
 ---

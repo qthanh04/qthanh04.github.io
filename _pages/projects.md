@@ -63,3 +63,5 @@ horizontal: false
   {% endif %}
 {% endif %}
 </div>
+
+<script defer src="{{ '/assets/js/project-cards.js' | relative_url | bust_file_cache }}"></script>

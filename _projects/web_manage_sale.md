@@ -2,7 +2,11 @@
 layout: page
 title: Web Manage Sale – E-commerce Management Platform
 description: Backend Developer · Spring Boot · 03/2023 – 11/2023
-img: assets/img/7.jpg
+img: assets/img/projects/sale-1.svg
+gallery:
+  - assets/img/projects/sale-1.svg
+  - assets/img/projects/sale-2.svg
+tags: [Java, Spring Boot, Spring Security, JPA, Docker]
 importance: 3
 category: work
 ---

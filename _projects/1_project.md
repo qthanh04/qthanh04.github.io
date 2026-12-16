@@ -2,7 +2,14 @@
 layout: page
 title: Nemi Tool - Facebook Ads Management Platform
 description: Backend Developer · Techcombank outsourced project · 03/2025 – 03/2026
-img: assets/img/12.jpg
+img: assets/img/overview-nemi.png
+gallery:
+  - assets/img/overview-nemi.png
+  - assets/img/ha_tang_eks_nemi.png
+  - assets/img/kafka_info.png
+  - assets/img/microservice_eks.png
+gallery_fit: contain
+tags: [Java 17, Spring Boot 3, Kafka, Kubernetes, ArgoCD, PostgreSQL]
 importance: 2
 category: work
 related_publications: true

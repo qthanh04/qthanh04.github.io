@@ -1,7 +1,38 @@
-<div class="col">
+<div class="col project-col">
   <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
-    <div class="card h-100 hoverable">
-      {% if project.img %}
+    <div class="card h-100 hoverable project-card">
+      {% if project.gallery %}
+        <div
+          class="pc-media{% if project.gallery_fit == 'contain' %} pc-contain{% endif %}"
+          data-interval="{{ project.gallery_interval | default: 3500 }}"
+        >
+          {% for g in project.gallery %}
+            <img
+              src="{{ g | relative_url }}"
+              class="pc-slide{% if forloop.first %} is-active{% endif %}"
+              alt="{{ project.title }} - image {{ forloop.index }}"
+              loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+              decoding="async"
+            >
+          {% endfor %}
+          {% if project.tags %}
+            <div class="pc-overlay">
+              <div class="pc-tags">
+                {% for t in project.tags %}
+                  <span class="pc-tag">{{ t }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+          {% if project.gallery.size > 1 %}
+            <div class="pc-dots" aria-hidden="true">
+              {% for g in project.gallery %}
+                <span class="pc-dot{% if forloop.first %} is-active{% endif %}"></span>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% elsif project.img %}
         {%
           include figure.liquid
           loading="eager"

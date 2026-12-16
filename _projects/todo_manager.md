@@ -2,7 +2,11 @@
 layout: page
 title: To-Do Manager
 description: Backend Developer · Spring MVC · 01/2024 – 03/2024
-img: assets/img/3.jpg
+img: assets/img/projects/todo-1.svg
+gallery:
+  - assets/img/projects/todo-1.svg
+  - assets/img/projects/todo-2.svg
+tags: [Java, Spring MVC, Spring Security, Hibernate Validator, Bootstrap]
 importance: 5
 category: personal
 ---
