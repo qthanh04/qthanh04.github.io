@@ -1,4 +1,4 @@
-// This private, local guide describes documented design. It does not assert deployment state.
+// This guide describes documented design. It does not assert deployment state.
 export const sources = {
   RDD00: ["1RgUXaoHeC4aVK5zdH4WLT1YJGhmJ2ARw", "Requirements cover and scope"],
   RDD01: ["1UXALBRtGFNppiAokeY0QWkUTQ1Nyfd3B", "Requirements: overview"],

@@ -1,4 +1,5 @@
 import { nodes, sources, issues } from "./model.js";
+import { theory } from "./theory.js";
 
 const byId = new Map(nodes.map((item) => [item.id, item]));
 const cache = new Map();
@@ -50,6 +51,13 @@ function drawTree(filter = "") {
 }
 
 function section(heading, body) { return `<section class="section"><h2>${heading}</h2>${body}</section>`; }
+function theorySection(item) {
+  const guide = theory[item.id];
+  if (!guide) return "";
+  const docs = [...new Set(item.refs.map((ref) => ref.doc))];
+  const chips = docs.map((doc) => `<a class="source-chip" href="${sourceUrl(doc)}" target="_blank" rel="noopener">${escape(doc)}</a>`).join("");
+  return section("Giải thích chi tiết", `<p class="theory-intro">Đọc nguyên lý chung trước, rồi xem cách thiết kế của project áp dụng nó. Các nhận định về project liên kết với nguồn RDD/ED; trạng thái triển khai thực tế cần kiểm chứng riêng.</p><div class="theory-grid"><div class="theory-block"><h3>Nguyên lý hoạt động</h3><p>${escape(guide.principle)}</p></div><div class="theory-block"><h3>Trong thiết kế project</h3><p>${escape(guide.project)}</p></div><div class="theory-block"><h3>Cách đọc và kiểm tra</h3><p>${escape(guide.inspect)}</p></div></div>${chips ? `<div class="theory-sources"><span>Nguồn đối chiếu</span><div class="related">${chips}</div></div>` : ""}`);
+}
 function diagram(items) {
   if (!items?.length) return `<p class="muted">Chưa có sơ đồ đơn giản hóa cho mục này; xem hình gốc bên dưới.</p>`;
   return `<div class="section-label">Sơ đồ giải thích tự dựng · đọc cùng hình gốc</div><div class="flow">${items.map((step, index) => `${index ? `<span class="flow-arrow" aria-hidden="true">→</span>` : ""}<div class="flow-step">${escape(step)}</div>`).join("")}</div><div class="diagram-note">Sơ đồ này mô tả quan hệ ở mức khái niệm; đường đi, port và tham số chính xác nằm trong trích dẫn RDD/ED.</div>`;
@@ -89,6 +97,7 @@ async function renderNode(id) {
   const steps = item.flow.length ? item.flow : item.diagram;
   let html = `<p class="lede">${escape(item.summary)}</p><div class="status">Thiết kế theo tài liệu · chưa xác nhận trạng thái triển khai</div>`;
   if (item.id === "overview") html += `<div class="notice">Những mục có xung đột hoặc thiếu nguồn được đánh dấu trong “Gaps & Conflicts”. Thiết kế trong tài liệu chưa xác nhận toàn bộ trạng thái triển khai thực tế.</div>`;
+  html += theorySection(item);
   html += `<div class="layout-grid"><div>`;
   html += section("1 · Overview", `<p>${escape(item.summary)}</p>`);
   html += section("2 · Purpose", `<p>${escape(item.purpose)}</p>`);
