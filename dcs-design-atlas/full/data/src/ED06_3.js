@@ -1,0 +1,1 @@
+window.SRC=window.SRC||{};SRC["ED06/3"]={"doc": "ED06", "sheet": 3, "name": "目次", "state": "visible", "dims": "A1:AI7", "hidden_rows": 0, "hidden_cols": 0, "rows": [[2, "目次"], [4, "1.業務継続性定義 (RPO・RTO)"], [5, "2.耐障害性設計"], [6, "3. バックアップ・リストア設計"], [7, "4. 災害復旧設計"]], "imgs": []};

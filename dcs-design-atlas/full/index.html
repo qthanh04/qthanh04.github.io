@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROSRV on Cloud (PoC) — Project Overview (RDD/ED)</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1d2330;--mute:#5b6475;--line:#dde1e8;--acc:#1f5fbf;--accbg:#e8f0fb;--warn:#b54708;--warnbg:#fff4e5;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;--self:#7a2e9e;--selfbg:#f5ecfa;--orig:#0b6b5c;--origbg:#e6f4f1}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 "Segoe UI","Hiragino Sans","Meiryo",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+#top{position:fixed;top:0;left:0;right:0;height:46px;background:#14213d;color:#fff;display:flex;align-items:center;gap:16px;padding:0 16px;z-index:5}
+#top b{font-size:15px}#top .sub{color:#b8c2d9;font-size:12px}
+#top a.back{color:#b9f0e3;font-size:12px;white-space:nowrap}
+#top input{margin-left:auto;width:280px;padding:5px 10px;border-radius:6px;border:0;font:inherit}
+#side{position:fixed;top:46px;bottom:0;left:0;width:340px;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:8px 6px 40px}
+#main{margin-left:340px;padding:62px 28px 60px;max-width:1280px}
+#side h4{margin:14px 8px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#side details{margin-left:8px}#side summary{cursor:pointer;padding:2px 4px;border-radius:4px;list-style:none}
+#side summary::-webkit-details-marker{display:none}
+#side summary:before{content:"▸";display:inline-block;width:14px;color:var(--mute);transition:transform .1s}
+#side details[open]>summary:before{transform:rotate(90deg)}
+#side .leaf{display:block;padding:1px 4px 1px 22px;border-radius:4px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side .leaf:hover,#side summary:hover{background:var(--accbg);text-decoration:none}
+#side .leaf.cur{background:var(--acc);color:#fff}
+#side .tag{font-size:10px;padding:0 4px;border-radius:3px;margin-left:4px}
+.tag.hid{background:var(--warnbg);color:var(--warn)}.tag.img{background:var(--origbg);color:var(--orig)}.tag.en{background:#eef;color:#446}
+#side .ctl{margin:4px 8px;font-size:12px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:30px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}h3{font-size:15px;margin:20px 0 6px}
+.lead{color:var(--mute);margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;margin:8px 0;background:var(--panel);font-size:13px}
+th,td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:left}th{background:#eef1f6;font-weight:600}
+td.c{text-align:center}
+.ref{display:inline-block;font-size:11px;line-height:1.5;padding:0 6px;margin:0 2px;border-radius:10px;background:var(--accbg);color:var(--acc);white-space:nowrap;vertical-align:1px}
+.ref.rdd{background:#fff0e0;color:#9a4b00}
+.na{color:var(--mute);font-style:italic}
+.flag{border-left:4px solid var(--warn);background:var(--warnbg);padding:8px 12px;margin:8px 0;border-radius:4px}
+.flag.bad{border-color:var(--bad);background:var(--badbg)}
+.flag.info{border-color:var(--acc);background:var(--accbg)}
+.pill{display:inline-block;font-size:11px;padding:0 7px;border-radius:9px;font-weight:600}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.info{background:var(--accbg);color:var(--acc)}
+figure{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure .bar{display:flex;gap:8px;align-items:center;padding:6px 10px;font-size:12px;border-bottom:1px solid var(--line)}
+figure.orig .bar{background:var(--origbg)}figure.self .bar{background:var(--selfbg)}
+.badge{font-weight:700;font-size:11px;padding:1px 7px;border-radius:4px;color:#fff;letter-spacing:.03em}
+figure.orig .badge{background:var(--orig)}figure.self .badge{background:var(--self)}
+figure .body{padding:8px;text-align:center;cursor:zoom-in;max-height:520px;overflow:hidden}
+figure .body img{max-width:100%;max-height:500px}
+figure .body svg{max-width:100%;height:auto}
+figure.self .body{max-height:none;overflow:visible}
+figure figcaption{padding:6px 10px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+figure.self{border:2px dashed var(--self)}
+.sec8{counter-reset:s}.sec8>h2:before{counter-increment:s;content:counter(s) ". ";color:var(--mute)}
+#lb{position:fixed;inset:0;background:rgba(10,14,25,.92);display:none;z-index:20}
+#lb.on{display:block}#lb .stage{position:absolute;inset:44px 0 0 0;overflow:hidden;cursor:grab}
+#lb .stage>*{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
+#lb .tb{position:absolute;top:0;left:0;right:0;height:44px;display:flex;gap:8px;align-items:center;padding:0 12px;color:#fff}
+#lb button{font:inherit;padding:3px 12px;border-radius:5px;border:1px solid #556;background:#223;color:#fff;cursor:pointer}
+#lb .tb span{margin-left:auto;font-size:12px;color:#aab}
+.src-row{display:flex;gap:10px;padding:1px 6px;border-bottom:1px solid #f0f2f5;font-size:13px}
+.src-row .rn{flex:0 0 58px;color:var(--mute);font-family:Consolas,monospace;font-size:12px;text-align:right}
+.src-row.hl{background:#fff6cc}.src-row .tx{white-space:pre-wrap;word-break:break-word}
+.src-img{margin:6px 0 6px 68px}
+.src-tools{position:sticky;top:46px;background:var(--bg);padding:8px 0;z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:2px 12px}.kv div:nth-child(odd){color:var(--mute)}
+.legend span{margin-right:14px}
+.small{font-size:12px;color:var(--mute)}
+code{background:#eef1f6;padding:0 4px;border-radius:3px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div id="top"><b>PROSRV on Cloud (PoC)</b><span class="sub">Project Overview — dựng từ RDD/ED (đợt 1: tổng quan + Network)</span><a class="back" href="../">← Atlas tổng thể</a><input id="q" placeholder="Lọc cây (vd: TGW, 5.2.7, Route53)…"></div>
+<nav id="side"></nav>
+<main id="main"></main>
+<div id="lb"><div class="tb"><button data-z="in">＋</button><button data-z="out">－</button><button data-z="fit">Vừa khung</button><button data-z="1">100%</button><button data-z="x">Đóng (Esc)</button><span id="lbcap"></span></div><div class="stage" id="lbs"></div></div>
+<script src="data/site.js"></script>
+<script>
+(function(){
+const S=window.SITE, $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const docName=d=>(S.docs[d]||{}).short||d;
+// ---------- sidebar ----------
+function buildSide(){
+  let h='';
+  S.nav.forEach(g=>{h+=`<h4>${esc(g.group)}</h4>`;g.items.forEach(it=>{
+    if(it.children){h+=`<details open><summary><a href="#/p/${it.id}">${esc(it.title)}</a></summary>`+it.children.map(c=>`<a class="leaf" data-k="${esc(c.title+' '+(c.kw||''))}" href="#/p/${c.id}">${esc(c.title)}</a>`).join('')+'</details>';}
+    else h+=`<a class="leaf" style="padding-left:12px" data-k="${esc(it.title)}" href="#/p/${it.id}">${esc(it.title)}</a>`;});});
+  ['RDD','ED'].forEach(kind=>{
+    h+=`<h4>Cây tài liệu gốc — ${kind==='RDD'?'要件定義書 (RDD)':'外部設計書 (ED)'}</h4>`;
+    Object.keys(S.tree).filter(d=>d.startsWith(kind)).sort().forEach(d=>{
+      const meta=S.docs[d]||{};
+      h+=`<details><summary><a href="#/doc/${d}">${esc(d)} ${esc(meta.short||'')}</a></summary>`;
+      S.tree[d].forEach(sh=>{
+        const tags=(sh.state!=='visible'?'<span class="tag hid">ẩn</span>':'')+(sh.hr?`<span class="tag hid">${sh.hr} dòng ẩn</span>`:'')+(sh.nimg?`<span class="tag img">${sh.nimg} ảnh</span>`:'')+(/^[0-9]+\.\s*[A-Z]/.test(sh.name)||/^[A-Za-z]/.test(sh.name)?'<span class="tag en">EN</span>':'');
+        if(!sh.heads.length){h+=`<a class="leaf" data-k="${esc(d+' '+sh.name)}" href="#/src/${d}/${sh.i}/1">${esc(sh.name)}${tags}</a>`;return;}
+        h+=`<details><summary><a href="#/src/${d}/${sh.i}/1">${esc(sh.name)}</a>${tags}</summary>`;
+        // nest headings by level
+        let stack=[0],out='';
+        sh.heads.forEach((x,ix)=>{const lv=Math.min(x[1],4),next=sh.heads[ix+1],hasKid=next&&next[1]>x[1];
+          while(stack.length>1&&stack[stack.length-1]>=lv){out+='</details>';stack.pop();}
+          const a=`<a href="#/src/${d}/${sh.i}/${x[0]}" data-k="${esc(d+' '+x[2])}">${esc(x[2])}</a>`;
+          if(hasKid){out+=`<details><summary>${a}</summary>`;stack.push(lv);}else out+=`<a class="leaf" data-k="${esc(d+' '+x[2])}" href="#/src/${d}/${sh.i}/${x[0]}">${esc(x[2])}</a>`;});
+        while(stack.length>1){out+='</details>';stack.pop();}
+        h+=out+'</details>';});
+      h+='</details>';});});
+  h+=`<div class="ctl"><a href="#" id="xall">Mở hết</a> · <a href="#" id="call">Thu hết</a></div>`;
+  $('#side').innerHTML=h;
+  $('#xall').onclick=e=>{e.preventDefault();document.querySelectorAll('#side details').forEach(d=>d.open=true)};
+  $('#call').onclick=e=>{e.preventDefault();document.querySelectorAll('#side details').forEach(d=>d.open=false)};
+}
+$('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#side a').forEach(a=>{const k=(a.dataset.k||a.textContent).toLowerCase();const hit=!q||k.includes(q);
+    if(a.classList.contains('leaf'))a.style.display=hit?'':'none';
+    if(q&&hit){let p=a.parentElement;while(p&&p.id!=='side'){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}}});});
+// ---------- pages ----------
+function page(id){const p=S.pages[id]||S.pages.overview;$('#main').innerHTML=p.html+`<p class="small" style="margin-top:40px">Dựng ${esc(S.built)} · trang <code>${esc(id)}</code></p>`;bindFigs();}
+function docPage(d){const m=S.docs[d]||{};let h=`<h1>${esc(d)} — ${esc(m.title||'')}</h1><div class="card kv">`+
+  Object.entries(m.kv||{}).map(([k,v])=>`<div>${esc(k)}</div><div>${v}</div>`).join('')+'</div><h2>Các sheet</h2><table><tr><th>#</th><th>Sheet</th><th>Trạng thái</th><th>Ảnh</th><th>Dòng/cột ẩn</th><th>Số tiêu đề</th></tr>';
+  (S.tree[d]||[]).forEach(s=>h+=`<tr><td class="c">${s.i}</td><td><a href="#/src/${d}/${s.i}/1">${esc(s.name)}</a></td><td>${s.state==='visible'?'hiện':'<span class="pill warn">'+esc(s.state)+'</span>'}</td><td class="c">${s.nimg||''}</td><td class="c">${(s.hr||'')+(s.hc?' / '+s.hc:'')}</td><td class="c">${s.heads.length}</td></tr>`);
+  $('#main').innerHTML=h+'</table>';}
+function loadSrc(d,s,cb){const k=d+'/'+s;if(window.SRC&&SRC[k])return cb(SRC[k]);const sc=document.createElement('script');sc.src=`data/src/${d}_${s}.js`;sc.onload=()=>cb(SRC[k]);sc.onerror=()=>{$('#main').innerHTML='<p>Không tải được dữ liệu sheet.</p>'};document.body.appendChild(sc);}
+function srcPage(d,s,r){loadSrc(d,s,D=>{const m=S.docs[d]||{};let imgs={};D.imgs.forEach(x=>(imgs[x[0]]=imgs[x[0]]||[]).push(x));
+  let h=`<div class="src-tools"><b>${esc(d)}</b> › <b>${esc(D.name)}</b> <span class="small">sheet ${D.sheet} · ${esc(D.dims||'')} · ${D.state!=='visible'?'<span class="pill warn">sheet ẩn</span>':'hiện'}${D.hidden_rows?` · <span class="pill warn">${D.hidden_rows} dòng ẩn</span>`:''}</span>`+
+    (m.url?` <a href="${m.url}" target="_blank" rel="noopener">mở file gốc trên Drive ↗</a>`:'')+` <span class="small">Nội dung trích nguyên văn từ xlsx (các ô cùng dòng nối bằng " | "). Dòng vàng = dòng được trích dẫn.</span></div>`;
+  const rowsSorted=D.rows;let imgDone={};
+  rowsSorted.forEach(([rn,tx])=>{Object.keys(imgs).forEach(ir=>{if(+ir<=rn&&!imgDone[ir]){imgDone[ir]=1;imgs[ir].forEach(x=>h+=figOrig(x[1],`${d} › ${D.name} › ô ${x[2]}`,x[3],x[4]));}});
+    h+=`<div class="src-row${rn==r?' hl':''}" id="r${rn}"><div class="rn">r${rn}</div><div class="tx">${esc(tx)}</div></div>`;});
+  Object.keys(imgs).forEach(ir=>{if(!imgDone[ir])imgs[ir].forEach(x=>h+=figOrig(x[1],`${d} › ${D.name} › ô ${x[2]}`,x[3],x[4]));});
+  $('#main').innerHTML=h;bindFigs();
+  let el=document.getElementById('r'+r);if(!el){const near=rowsSorted.find(x=>x[0]>=r);if(near)el=document.getElementById('r'+near[0]);}
+  if(el&&r>1){el.classList.add('hl');const go=()=>el.scrollIntoView({block:'center'});setTimeout(go,30);let moved=false;const stop=()=>{moved=true};addEventListener('wheel',stop,{once:true});addEventListener('keydown',stop,{once:true});addEventListener('mousedown',stop,{once:true});const ro=new ResizeObserver(()=>{if(!moved)go();});ro.observe($('#main'));setTimeout(()=>ro.disconnect(),4000);}else scrollTo(0,0);});}
+function figOrig(file,cap,w,hh){const wh=w?` width="${w}" height="${hh}" style="aspect-ratio:${w}/${hh};width:100%;max-width:${w}px;height:auto;max-height:500px;object-fit:contain"`:'';return `<figure class="orig src-img"><div class="bar"><span class="badge">ẢNH GỐC</span>${esc(cap)}</div><div class="body"><img loading="lazy"${wh} src="img/${esc(file)}" alt="${esc(cap)}"></div></figure>`;}
+// ---------- lightbox ----------
+let z=1,tx=0,ty=0,el=null;
+function apply(){if(el)el.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
+function fit(){const st=$('#lbs').getBoundingClientRect(),w=el.naturalWidth||el.getBoundingClientRect().width/z,hgt=el.naturalHeight||el.getBoundingClientRect().height/z;z=Math.min(st.width/w,st.height/hgt)*.96;tx=(st.width-w*z)/2;ty=(st.height-hgt*z)/2;apply();}
+function openLb(node,cap){const st=$('#lbs');st.innerHTML='';el=node;st.appendChild(el);$('#lbcap').textContent=cap+' — lăn chuột để zoom, kéo để di chuyển';$('#lb').classList.add('on');z=1;tx=ty=0;
+  if(el.tagName==='IMG'&&!el.complete)el.onload=fit;else setTimeout(fit,10);}
+function bindFigs(){document.querySelectorAll('#main figure .body').forEach(b=>b.onclick=()=>{const fig=b.closest('figure'),cap=fig.querySelector('.bar').textContent;const img=b.querySelector('img');let n;
+  if(img){n=new Image();n.src=img.src;}else{const svg=b.querySelector('svg');n=svg.cloneNode(true);const vb=svg.viewBox.baseVal;n.setAttribute('width',vb.width);n.setAttribute('height',vb.height);n.style.width=vb.width+'px';n.style.height=vb.height+'px';n.style.maxWidth='none';}
+  openLb(n,cap);});}
+$('#lbs').addEventListener('wheel',e=>{e.preventDefault();const r=$('#lbs').getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=e.deltaY<0?1.15:1/1.15;tx=mx-(mx-tx)*f;ty=my-(my-ty)*f;z*=f;apply();},{passive:false});
+let drag=null;$('#lbs').addEventListener('mousedown',e=>{drag=[e.clientX-tx,e.clientY-ty];e.preventDefault();});
+addEventListener('mousemove',e=>{if(drag){tx=e.clientX-drag[0];ty=e.clientY-drag[1];apply();}});addEventListener('mouseup',()=>drag=null);
+document.querySelector('#lb .tb').addEventListener('click',e=>{const k=e.target.dataset.z;if(!k)return;const st=$('#lbs').getBoundingClientRect(),cx=st.width/2,cy=st.height/2;
+  if(k==='x'){$('#lb').classList.remove('on');return;}if(k==='fit')return fit();if(k==='1'){z=1;tx=ty=0;return apply();}const f=k==='in'?1.3:1/1.3;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;z*=f;apply();});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on');});
+// ---------- router ----------
+function route(){const h=location.hash.replace(/^#\/?/,'').split('/');document.querySelectorAll('#side .leaf.cur').forEach(a=>a.classList.remove('cur'));
+  if(h[0]==='src')srcPage(h[1],+h[2],+(h[3]||1));else if(h[0]==='doc'){docPage(h[1]);scrollTo(0,0);}else{page(h[1]||'overview');scrollTo(0,0);}
+  const cur=document.querySelector(`#side a[href="${location.hash||'#/p/overview'}"]`);if(cur){cur.classList.add('cur');}}
+buildSide();addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>

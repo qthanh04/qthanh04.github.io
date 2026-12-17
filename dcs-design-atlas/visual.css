@@ -4,6 +4,20 @@
   font-size: 17px !important;
 }
 
+.atlas-full-link {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #56d7bf;
+  border-radius: 8px;
+  padding: 9px 13px;
+  background: #19473f;
+  color: #d8fff5;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.atlas-full-link:hover { background: #236255; color: #fff; }
+
 .visual-legend {
   display: flex;
   flex-wrap: wrap;

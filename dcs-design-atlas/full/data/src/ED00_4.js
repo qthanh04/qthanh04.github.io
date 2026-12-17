@@ -1,0 +1,1 @@
+window.SRC=window.SRC||{};SRC["ED00/4"]={"doc": "ED00", "sheet": 4, "name": "目的と範囲", "state": "visible", "dims": "A1:CQ1000", "hidden_rows": 0, "hidden_cols": 0, "rows": [[1, "プロジェクト名 | カテゴリ | 外部設計書 | 作成者 | 作成日 | 更新者 | 更新日"], [2, "PROSRV on Cloud | 00_表紙 | 目的と範囲 | VTI | 2026-07-07 00:00:00"], [7, "1. 本ドキュメントの目的"], [10, "2. 本ドキュメントの範囲"]], "imgs": []};

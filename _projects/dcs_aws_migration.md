@@ -18,6 +18,8 @@ Contributed to the migration of an enterprise HR and payroll platform from a pri
 
 [Explore the DCS Design Atlas](/dcs-design-atlas/)
 
+[Browse the detailed RDD/ED and Network design](/dcs-design-atlas/full/)
+
 ## Technologies
 
 AWS, Terraform, Linux, Bash, Python, GitLab, and monitoring tools.

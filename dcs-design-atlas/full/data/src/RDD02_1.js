@@ -1,0 +1,1 @@
+window.SRC=window.SRC||{};SRC["RDD02/1"]={"doc": "RDD02", "sheet": 1, "name": "表紙", "state": "visible", "dims": "A1:BC1000", "hidden_rows": 0, "hidden_cols": 0, "rows": [[20, "バージョン V_1.0"], [22, "三菱総研ＤＣＳ株式会社"], [23, "HR開発部"]], "imgs": []};

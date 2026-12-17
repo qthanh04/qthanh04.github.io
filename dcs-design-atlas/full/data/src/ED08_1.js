@@ -1,0 +1,1 @@
+window.SRC=window.SRC||{};SRC["ED08/1"]={"doc": "ED08", "sheet": 1, "name": "表紙", "state": "visible", "dims": "A1:AQ30", "hidden_rows": 0, "hidden_cols": 0, "rows": [[20, "バージョン V_1.1"], [22, "三菱総研ＤＣＳ株式会社"], [23, "HR開発部"], [25, "作成者 | 更新者 | 承認者"], [26, "VTI | VTI"]], "imgs": [[1, "ED08/s01_01.jpg", "A1", 100, 45], [6, "ED08/s01_02.jpg", "I6", 100, 45]]};
