@@ -1,5 +1,7 @@
 import { nodes, sources, issues } from "./model.js";
 import { theory } from "./theory.js";
+import { visuals } from "./visuals.js";
+import { imageSizes } from "./image-sizes.js";
 
 const byId = new Map(nodes.map((item) => [item.id, item]));
 const cache = new Map();
@@ -58,9 +60,29 @@ function theorySection(item) {
   const chips = docs.map((doc) => `<a class="source-chip" href="${sourceUrl(doc)}" target="_blank" rel="noopener">${escape(doc)}</a>`).join("");
   return section("Giải thích chi tiết", `<p class="theory-intro">Đọc nguyên lý chung trước, rồi xem cách thiết kế của project áp dụng nó. Các nhận định về project liên kết với nguồn RDD/ED; trạng thái triển khai thực tế cần kiểm chứng riêng.</p><div class="theory-grid"><div class="theory-block"><h3>Nguyên lý hoạt động</h3><p>${escape(guide.principle)}</p></div><div class="theory-block"><h3>Trong thiết kế project</h3><p>${escape(guide.project)}</p></div><div class="theory-block"><h3>Cách đọc và kiểm tra</h3><p>${escape(guide.inspect)}</p></div></div>${chips ? `<div class="theory-sources"><span>Nguồn đối chiếu</span><div class="related">${chips}</div></div>` : ""}`);
 }
-function diagram(items) {
-  if (!items?.length) return `<p class="muted">Chưa có sơ đồ đơn giản hóa cho mục này; xem hình gốc bên dưới.</p>`;
-  return `<div class="section-label">Sơ đồ giải thích tự dựng · đọc cùng hình gốc</div><div class="flow">${items.map((step, index) => `${index ? `<span class="flow-arrow" aria-hidden="true">→</span>` : ""}<div class="flow-step">${escape(step)}</div>`).join("")}</div><div class="diagram-note">Sơ đồ này mô tả quan hệ ở mức khái niệm; đường đi, port và tham số chính xác nằm trong trích dẫn RDD/ED.</div>`;
+function visualDiagram(item) {
+  const visual = visuals[item.id];
+  if (!visual) {
+    const related = item.related.map((id) => byId.get(id)).filter(Boolean);
+    const cards = [item, ...related].map((target, index) => `<div class="visual-node ${index ? "visual-node-related" : "visual-node-focus"}"><span>${index ? "LIÊN QUAN" : "ĐANG XEM"}</span><strong>${escape(target.title)}</strong><small>${escape(target.summary)}</small></div>`).join("");
+    return `<div class="section-label">Bản đồ quan hệ tự dựng · không phải luồng traffic</div><div class="visual-relations">${cards || `<p class="muted">Chưa đủ nguồn để dựng sơ đồ riêng.</p>`}</div><p class="visual-caution">Mở hình gốc và Reference bên dưới để xem vị trí, thông số và luồng cụ thể. Không gán hướng hoặc port khi tài liệu chưa xác nhận.</p>`;
+  }
+  const lanes = visual.lanes.map((lane) => `<div class="visual-lane"><h3>${escape(lane.title)}</h3><div class="visual-flow">${lane.steps.map((step, index) => `${index ? `<div class="visual-edge"><span>${escape(lane.edges[index - 1] || "liên quan")}</span><b aria-hidden="true">→</b></div>` : ""}<div class="visual-node visual-node-${escape(step.kind)}"><span>BƯỚC ${index + 1}</span><strong>${escape(step.title)}</strong><small>${escape(step.detail)}</small></div>`).join("")}</div></div>`).join("");
+  const refs = visual.refs.map((doc) => `<a class="source-chip" href="${sourceUrl(doc)}" target="_blank" rel="noopener">${escape(doc)}</a>`).join("");
+  return `<div class="section-label">Sơ đồ giải thích tự dựng · đọc mũi tên theo nhãn từng hàng</div><h3 class="visual-title">${escape(visual.title)}</h3><div class="visual-legend"><span class="legend-external">Ngoài hệ thống</span><span class="legend-network">Mạng</span><span class="legend-security">Kiểm soát</span><span class="legend-compute">Xử lý</span><span class="legend-data">Dữ liệu</span><span class="legend-recovery">Phục hồi</span></div>${lanes}<p class="visual-caution">${escape(visual.note)}</p><div class="visual-source"><span>Nguồn thiết kế</span><div class="related">${refs}</div></div>`;
+}
+function originalGallery(images) {
+  if (!images.length) return `<div class="originals-empty">Không có hình gốc gắn trực tiếp với vùng ô này. Mở workbook trong Reference để kiểm tra hình và bảng thiết kế.</div>`;
+  const ordered = [...images].sort((a, b) => {
+    const area = (picture) => (imageSizes[picture.path]?.[0] || 0) * (imageSizes[picture.path]?.[1] || 0);
+    return area(b) - area(a);
+  });
+  const cards = ordered.map((picture) => {
+    const size = imageSizes[picture.path];
+    const badge = size ? `${size[0].toLocaleString()} × ${size[1].toLocaleString()} px` : "Hình gốc";
+    return `<button class="image-card original-card" data-image="${escape(picture.path)}" data-caption="${escape(picture.caption)}"><img loading="lazy" src="./public${escape(picture.path)}" alt="${escape(picture.caption)}"><span class="original-meta">${escape(badge)} · Nhấp để phóng to</span><span>${escape(picture.caption)}</span></button>`;
+  }).join("");
+  return `<div class="originals"><h3>Hình gốc từ RDD / ED (${images.length})</h3><p>Hình gốc được giữ nguyên. Sơ đồ phía trên là bản diễn giải, giúp đọc các khối chính mà không thay thế hình thiết kế.</p><div class="gallery originals-gallery">${cards}</div></div>`;
 }
 function referenceBox(ref, data) {
   const sheet = data.sheets[ref.sheet];
@@ -97,11 +119,11 @@ async function renderNode(id) {
   const steps = item.flow.length ? item.flow : item.diagram;
   let html = `<p class="lede">${escape(item.summary)}</p><div class="status">Thiết kế theo tài liệu · chưa xác nhận trạng thái triển khai</div>`;
   if (item.id === "overview") html += `<div class="notice">Những mục có xung đột hoặc thiếu nguồn được đánh dấu trong “Gaps & Conflicts”. Thiết kế trong tài liệu chưa xác nhận toàn bộ trạng thái triển khai thực tế.</div>`;
-  html += theorySection(item);
-  html += `<div class="layout-grid"><div>`;
   html += section("1 · Overview", `<p>${escape(item.summary)}</p>`);
   html += section("2 · Purpose", `<p>${escape(item.purpose)}</p>`);
-  html += section("3 · Architecture", diagram(item.diagram));
+  html += section("3 · Architecture", visualDiagram(item) + originalGallery(images));
+  html += theorySection(item);
+  html += `<div class="layout-grid"><div>`;
   html += section("4 · Traffic Flow", steps.length ? `<ol class="step-list">${steps.map((step) => `<li>${escape(step)}</li>`).join("")}</ol>` : `<p class="muted">Luồng cụ thể nằm ở các ô nguồn bên dưới; chưa đủ bằng chứng để tóm lược thành các bước.</p>`);
   html += section("5 · Configuration", item.config.length ? `<div class="kv">${item.config.map(([key, value]) => `<div>${escape(key)}</div><div>${escape(value)}</div>`).join("")}</div>` : `<p class="muted">Thông số trong các bảng RDD/ED gốc ở phần Reference. Chưa chọn tham số đại diện cho mục này.</p>`);
   html += section("6 · Dependencies", related.length ? `<div class="related">${related.map((target) => `<a href="#${target.id}">${escape(target.title)}</a>`).join("")}</div>` : `<p class="muted">Không có component phụ thuộc được ghi nhận.</p>`);
@@ -110,8 +132,6 @@ async function renderNode(id) {
   if (item.id === "issues") html += section("Điểm cần kiểm tra", issues.map((issue) => `<div class="issue"><h3>${escape(issue.title)}</h3><p>${escape(issue.details)}</p></div>`).join(""));
   html += section("8 · Reference", `<p class="muted">Nhấp workbook để mở tài liệu gốc. Tên sheet và tọa độ ô hiển thị ngay dưới đây.</p>${refs.map(({ ref, data }) => referenceBox(ref, data)).join("") || `<p class="muted">Chưa có reference.</p>`}`);
   html += `</div></div>`;
-  if (images.length) html += section(`Sơ đồ / hình gốc (${images.length})`, `<div class="section-label">Hình trích nguyên bản từ workbook · nhấp để phóng to</div><div class="gallery">${images.map((picture) => `<button class="image-card" data-image="${escape(picture.path)}" data-caption="${escape(picture.caption)}"><img loading="lazy" src="./public${escape(picture.path)}" alt="${escape(picture.caption)}"><span>${escape(picture.caption)}</span></button>`).join("")}</div>`);
-  else html += section("Sơ đồ / hình gốc", `<p class="muted">Không có hình nhúng được gắn với vùng tài liệu này, hoặc hình của workbook lớn chưa có tọa độ sheet. Xem workbook gốc ở phần Reference.</p>`);
   if (item.id === "trace") html += traceTable();
   content.innerHTML = html;
   bindImages();
@@ -130,13 +150,24 @@ function traceTable() {
 function bindImages() {
   document.querySelectorAll("[data-image]").forEach((button) => button.addEventListener("click", () => {
     const picture = document.querySelector("#image-large");
-    const zoom = document.querySelector("#image-zoom");
+    picture.onload = fitImage;
     picture.src = `./public${button.dataset.image}`;
-    picture.style.width = "auto";
-    zoom.value = "1";
     document.querySelector("#image-caption").textContent = button.dataset.caption;
     document.querySelector("#image-dialog").showModal();
   }));
+}
+function setImageZoom(scale) {
+  const picture = document.querySelector("#image-large");
+  if (!picture.naturalWidth) return;
+  const value = Math.max(0.01, Math.min(2, scale));
+  picture.style.width = `${picture.naturalWidth * value}px`;
+  document.querySelector("#image-zoom").value = String(value);
+  document.querySelector("#image-zoom-value").textContent = `${Math.round(value * 100)}%`;
+}
+function fitImage() {
+  const picture = document.querySelector("#image-large");
+  const pane = document.querySelector(".image-pan");
+  setImageZoom(Math.min(1, (pane.clientWidth - 40) / picture.naturalWidth, (pane.clientHeight - 40) / picture.naturalHeight));
 }
 
 async function renderSourceExplorer() {
@@ -170,8 +201,7 @@ search.addEventListener("input", () => drawTree(search.value));
 document.querySelector("#trace-button").addEventListener("click", () => { location.hash = "trace"; });
 document.querySelector("#source-button").addEventListener("click", () => { location.hash = "sources"; });
 document.querySelector("#image-close").addEventListener("click", () => document.querySelector("#image-dialog").close());
-document.querySelector("#image-zoom").addEventListener("input", (event) => {
-  const picture = document.querySelector("#image-large");
-  if (picture.naturalWidth) picture.style.width = `${picture.naturalWidth * Number(event.target.value)}px`;
-});
+document.querySelector("#image-fit").addEventListener("click", fitImage);
+document.querySelector("#image-actual").addEventListener("click", () => setImageZoom(1));
+document.querySelector("#image-zoom").addEventListener("input", (event) => setImageZoom(Number(event.target.value)));
 route();

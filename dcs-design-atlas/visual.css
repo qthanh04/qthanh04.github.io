@@ -1,0 +1,203 @@
+.visual-title {
+  margin: 10px 0 14px !important;
+  color: #eaf5ff !important;
+  font-size: 17px !important;
+}
+
+.visual-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin-bottom: 14px;
+}
+
+.visual-legend span {
+  padding-left: 10px;
+  border-left: 4px solid;
+  color: #adc3d4;
+  font-size: 11px;
+}
+
+.legend-external { border-color: #efc47a !important; }
+.legend-network { border-color: #71baf6 !important; }
+.legend-security { border-color: #ef8e98 !important; }
+.legend-compute { border-color: #8dd7b2 !important; }
+.legend-data { border-color: #bd9cf3 !important; }
+.legend-recovery { border-color: #f3ad79 !important; }
+
+.visual-lane {
+  margin: 16px 0;
+  padding: 18px;
+  border: 1px solid #344b63;
+  border-radius: 12px;
+  background: #101b2c;
+}
+
+.visual-lane h3 {
+  margin: 0 0 14px;
+  color: #b6cbdf;
+  font-size: 13px;
+}
+
+.visual-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  overflow-x: auto;
+  padding: 2px 2px 12px;
+}
+
+.visual-node {
+  flex: 0 0 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 136px;
+  padding: 14px;
+  border: 1px solid #4b7790;
+  border-top: 4px solid #74cdeb;
+  border-radius: 10px;
+  background: #1b3146;
+}
+
+.visual-node span {
+  color: #91b5c8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .11em;
+}
+
+.visual-node strong {
+  color: #f2f8ff;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.visual-node small {
+  color: #bacbda;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.visual-node-external { border-top-color: #efc47a; }
+.visual-node-network { border-top-color: #71baf6; }
+.visual-node-security { border-top-color: #ef8e98; }
+.visual-node-compute { border-top-color: #8dd7b2; }
+.visual-node-data { border-top-color: #bd9cf3; }
+.visual-node-recovery { border-top-color: #f3ad79; }
+
+.visual-edge {
+  flex: 0 0 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #80dbcb;
+  text-align: center;
+}
+
+.visual-edge span {
+  max-width: 82px;
+  color: #aec1d2;
+  font-size: 11px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.visual-edge b { font-size: 28px; font-weight: 400; }
+
+.visual-caution {
+  margin: 14px 0 !important;
+  padding: 12px 14px;
+  border-left: 3px solid #d6ad65;
+  background: #2b281e;
+  color: #e3d3ae !important;
+  font-size: 12px;
+}
+
+.visual-source,
+.theory-sources { margin-top: 16px; }
+
+.visual-source > span {
+  display: block;
+  margin-bottom: 9px;
+  color: #9fb3c9;
+  font-size: 12px;
+}
+
+.visual-relations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.visual-relations .visual-node { min-height: 120px; }
+.visual-node-focus { border-top-color: #67dfc7; }
+.visual-node-related { border-top-color: #7fa6cb; }
+
+.originals {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #344b63;
+}
+
+.originals h3 {
+  margin: 0 0 7px;
+  color: #f1f6fd;
+  font-size: 15px;
+}
+
+.originals > p {
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+
+.originals-gallery {
+  display: flex;
+  overflow-x: auto;
+  gap: 13px;
+  padding: 3px 2px 14px;
+  scroll-snap-type: x proximity;
+}
+
+.original-card {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+}
+
+.original-card img { height: 210px; }
+
+.original-card .original-meta {
+  padding: 9px 10px 0;
+  color: #72ddc8;
+  font-size: 11px;
+}
+
+.originals-empty {
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px dashed #4b6077;
+  border-radius: 8px;
+  color: #aebfd0;
+  font-size: 12px;
+}
+
+.dialog-toolbar output {
+  min-width: 40px;
+  color: #a9c8d6;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .visual-lane { padding: 12px; }
+  .visual-node { flex-basis: 152px; }
+  .visual-edge { flex-basis: 60px; }
+  .original-card { flex-basis: 260px; }
+  .dialog-toolbar { gap: 7px; padding: 6px; }
+  .dialog-toolbar strong { display: none; }
+  .dialog-toolbar button { padding: 7px; font-size: 11px; }
+  .dialog-toolbar label { flex: 1; }
+  .dialog-toolbar input { width: 100%; }
+}

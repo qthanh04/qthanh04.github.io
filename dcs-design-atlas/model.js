@@ -39,7 +39,7 @@ export const nodes = [
   node("overview", "Project Overview", null,
     "PROSRV on Cloud là dự án chuyển nền tảng dịch vụ nhân sự và tiền lương từ private cloud sang AWS theo hướng rehost. Cấu trúc tài liệu đi từ yêu cầu RDD sang thiết kế ngoài ED và thiết kế chi tiết nội bộ.",
     "Cho kỹ sư mới thấy biên hệ thống, môi trường, kết nối và các lớp phụ thuộc trước khi đọc từng workbook.",
-    [ref("RDD01",2,7,33,"requirement"),ref("RDD02",2,141,240,"requirement"),ref("ED01",3,13,78,"design"),ref("ED02",4,19,280,"design")],
+    [ref("RDD01",2,7,33,"requirement"),ref("RDD02",2,141,240,"requirement"),ref("ED01",3,13,78,"design"),ref("ED02",4,19,280,"design"),ref("ED03",5,19,43,"design"),ref("ED06",3,18,58,"design")],
     {diagram:["Người dùng / đối tác / DC", "Network VPC: ingress, kiểm soát", "Transit Gateway", "PoC VPC: Web / AP / DB / EAI", "PROSRV core system"], related:["environment","network","servers","database","security","operations","dr","prosrv","performance","migration","testing"],
       originals:[{path:"/source-images/architecture/HIGH_PRD.png",caption:"Sơ đồ high-level production · file gốc trong JP fomatted"}],
       config:[["Phạm vi", "5 môi trường trong 3 AWS account (ED01, sheet 1, H15:I17)"],["Region", "Tokyo cho hệ thống chính; Osaka cho DR production (ED06)"],["Trạng thái", "Sơ đồ mô tả thiết kế, chưa xác nhận toàn bộ đã triển khai"]] }),
